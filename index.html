@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hashdex Gestora de Recursos LTDA. | Administração de Fundos</title>
+<meta name="description" content="Hashdex Gestora de Recursos LTDA. — Atividades de administração de fundos por contrato ou comissão. Leblon, Rio de Janeiro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B1F3A;
+    --navy-2: #102C52;
+    --graphite: #16263F;
+    --paper: #F7F5F0;
+    --paper-2: #EFEBE2;
+    --gold: #B8995A;
+    --gold-soft: #D8C49C;
+    --teal: #1C3A3A;
+    --ink: #16213A;
+    --text-muted: #5B6478;
+    --line: rgba(11,31,58,0.12);
+    --line-on-dark: rgba(247,245,240,0.16);
+
+    --display: "Fraunces", Georgia, serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: "JetBrains Mono", "Courier New", monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  ul{ list-style: none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .brand{
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
+    color: var(--navy);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+  .brand .mark{
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    display:inline-block;
+  }
+  .nav-links{
+    display:flex;
+    gap: 38px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .nav-links a{
+    position: relative;
+    padding: 4px 0;
+    transition: color .2s ease;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0; height:1px;
+    background: var(--gold);
+    transition: width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    background: var(--navy);
+    color: var(--paper) !important;
+    padding: 11px 22px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+  }
+  .nav-cta:hover{ background: var(--gold); color: var(--navy) !important; }
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: var(--paper);
+    overflow: hidden;
+    padding: 120px 0 0;
+  }
+  .hero-inner{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px 90px;
+    position: relative;
+    z-index: 2;
+  }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 28px; height: 1px;
+    background: var(--gold-soft);
+  }
+  .hero h1{
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    max-width: 880px;
+  }
+  .hero h1 em{
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold-soft);
+  }
+  .hero p.lede{
+    margin-top: 28px;
+    font-size: 1.15rem;
+    color: rgba(247,245,240,0.78);
+    max-width: 560px;
+    font-weight: 300;
+  }
+  .hero-actions{
+    display:flex;
+    gap: 18px;
+    margin-top: 44px;
+    flex-wrap: wrap;
+  }
+  .btn-primary{
+    background: var(--gold);
+    color: var(--navy);
+    padding: 15px 30px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .btn-primary:hover{ background: var(--gold-soft); transform: translateY(-1px); }
+  .btn-ghost{
+    border: 1px solid var(--line-on-dark);
+    color: var(--paper);
+    padding: 15px 30px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    border-radius: 2px;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover{ border-color: var(--gold-soft); background: rgba(247,245,240,0.05); }
+
+  /* signature line chart */
+  .hero-graph{
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.9;
+  }
+  .hero-graph svg{ width:100%; height:100%; }
+  .hero-meta{
+    display:flex;
+    gap: 56px;
+    margin-top: 76px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line-on-dark);
+    flex-wrap: wrap;
+  }
+  .hero-meta div{ min-width: 140px; }
+  .hero-meta .num{
+    font-family: var(--display);
+    font-size: 1.9rem;
+    color: var(--paper);
+    font-weight: 400;
+  }
+  .hero-meta .lbl{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(247,245,240,0.55);
+    margin-top: 6px;
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{ padding: 110px 0; }
+  .section-head{
+    max-width: 640px;
+    margin-bottom: 64px;
+  }
+  .section-eyebrow{
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    display:block;
+  }
+  .section-head h2{
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    color: var(--navy);
+    line-height: 1.18;
+  }
+  .section-head p{
+    margin-top: 20px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+  }
+
+  /* ---------- SOBRE ---------- */
+  .about{ background: var(--paper); }
+  .about-grid{
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p{
+    color: var(--text-muted);
+    font-size: 1.04rem;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .about-text strong{ color: var(--navy); font-weight: 600; }
+  .credential-card{
+    background: var(--navy);
+    color: var(--paper);
+    padding: 44px 40px;
+    border-radius: 2px;
+    position: relative;
+  }
+  .credential-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .credential-card h3{
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.4rem;
+    margin-bottom: 26px;
+    color: var(--gold-soft);
+  }
+  .credential-row{
+    display:flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-on-dark);
+    font-size: 0.92rem;
+    gap: 16px;
+  }
+  .credential-row:last-child{ border-bottom: none; }
+  .credential-row .k{ color: rgba(247,245,240,0.55); font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; padding-top: 2px;}
+  .credential-row .v{ text-align: right; font-weight: 500; }
+
+  /* ---------- SERVIÇOS ---------- */
+  .services{ background: var(--paper-2); }
+  .service-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .service-card{
+    background: var(--paper-2);
+    padding: 48px 38px;
+    transition: background .25s ease;
+  }
+  .service-card:hover{ background: var(--paper); }
+  .service-card .si{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 28px;
+    display:block;
+  }
+  .service-card h3{
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.32rem;
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .service-card p{
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    font-weight: 300;
+  }
+
+  /* ---------- PROCESSO / GOVERNANÇA ---------- */
+  .governance{ background: var(--navy); color: var(--paper); }
+  .governance .section-head h2{ color: var(--paper); }
+  .governance .section-head p{ color: rgba(247,245,240,0.65); }
+  .governance .section-eyebrow{ color: var(--gold-soft); }
+  .gov-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 36px;
+  }
+  .gov-item{
+    border-top: 1px solid var(--line-on-dark);
+    padding-top: 26px;
+  }
+  .gov-item .gi-num{
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--gold-soft);
+    margin-bottom: 18px;
+    display:block;
+  }
+  .gov-item h4{
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.12rem;
+    margin-bottom: 12px;
+  }
+  .gov-item p{
+    font-size: 0.92rem;
+    color: rgba(247,245,240,0.6);
+    font-weight: 300;
+  }
+
+  /* ---------- CONTATO ---------- */
+  .contact{ background: var(--paper); }
+  .contact-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+  }
+  .contact-list{ margin-top: 8px; }
+  .contact-item{
+    display: flex;
+    gap: 22px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .contact-item:first-child{ padding-top: 0; }
+  .contact-item .ci-label{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    min-width: 120px;
+    padding-top: 3px;
+  }
+  .contact-item .ci-value{
+    font-size: 1.02rem;
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .contact-item .ci-value a:hover{ color: var(--gold); }
+  .map-frame{
+    background: var(--graphite);
+    border-radius: 2px;
+    min-height: 100%;
+    position: relative;
+    overflow: hidden;
+    display:flex;
+    align-items:flex-end;
+    padding: 36px;
+  }
+  .map-frame::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(180deg, transparent 40%, rgba(11,31,58,0.85) 100%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(184,153,90,0.07) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(184,153,90,0.07) 40px);
+  }
+  .map-pin{
+    position:relative;
+    z-index: 2;
+    color: var(--paper);
+  }
+  .map-pin .pin-dot{
+    width: 14px; height:14px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-bottom: 16px;
+    box-shadow: 0 0 0 8px rgba(184,153,90,0.18);
+  }
+  .map-pin .pin-place{
+    font-family: var(--display);
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+  }
+  .map-pin .pin-addr{
+    font-size: 0.88rem;
+    color: rgba(247,245,240,0.65);
+    max-width: 280px;
+  }
+
+  /* ---------- CTA STRIP ---------- */
+  .cta-strip{
+    background: var(--teal);
+    color: var(--paper);
+    padding: 70px 0;
+  }
+  .cta-strip-inner{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    flex-wrap: wrap;
+    gap: 28px;
+  }
+  .cta-strip h3{
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.7rem;
+    max-width: 480px;
+    line-height: 1.3;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background: var(--navy);
+    color: rgba(247,245,240,0.85);
+    padding: 80px 0 0;
+  }
+  .footer-top{
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+    gap: 50px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--line-on-dark);
+  }
+  .footer-brand .brand{ color: var(--paper); margin-bottom: 18px; }
+  .footer-brand p{
+    font-size: 0.92rem;
+    color: rgba(247,245,240,0.55);
+    max-width: 320px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .footer-col h5{
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 22px;
+  }
+  .footer-col ul li{ margin-bottom: 13px; }
+  .footer-col ul li a{
+    font-size: 0.92rem;
+    color: rgba(247,245,240,0.72);
+    transition: color .2s ease;
+  }
+  .footer-col ul li a:hover{ color: var(--gold-soft); }
+
+  .legal-block{
+    background: rgba(247,245,240,0.04);
+    border: 1px solid var(--line-on-dark);
+    border-radius: 2px;
+    padding: 28px 30px;
+    margin-top: 56px;
+  }
+  .legal-block h5{
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 20px;
+  }
+  .legal-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px 28px;
+  }
+  .legal-grid .lg-item .lg-k{
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(247,245,240,0.45);
+    margin-bottom: 6px;
+  }
+  .legal-grid .lg-item .lg-v{
+    font-size: 0.92rem;
+    color: var(--paper);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .legal-grid .lg-item.full{ grid-column: 1 / -1; }
+
+  .footer-bottom{
+    margin-top: 50px;
+    padding: 28px 0 32px;
+    border-top: 1px solid var(--line-on-dark);
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.82rem;
+    color: rgba(247,245,240,0.45);
+  }
+  .footer-bottom .fb-cnpj{ font-family: var(--mono); color: rgba(247,245,240,0.55); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .about-grid{ grid-template-columns: 1fr; gap: 50px; }
+    .service-grid{ grid-template-columns: 1fr 1fr; }
+    .gov-grid{ grid-template-columns: 1fr 1fr; }
+    .contact-grid{ grid-template-columns: 1fr; }
+    .footer-top{ grid-template-columns: 1fr 1fr; }
+    .legal-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px){
+    .nav-links{
+      position: fixed;
+      top: 73px; left:0; right:0;
+      background: var(--paper);
+      flex-direction: column;
+      gap: 0;
+      padding: 10px 32px 26px;
+      border-bottom: 1px solid var(--line);
+      transform: translateY(-130%);
+      transition: transform .3s ease;
+    }
+    .nav-links.open{ transform: translateY(0); }
+    .nav-links a{ padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .nav-links a::after{ display:none; }
+    .nav-toggle{
+      display:flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .nav-toggle span{ width: 22px; height: 2px; background: var(--navy); display:block; }
+    .nav-cta{ display:none; }
+    .hero{ padding-top: 100px; }
+    .hero-meta{ gap: 30px; }
+    .service-grid{ grid-template-columns: 1fr; }
+    .gov-grid{ grid-template-columns: 1fr; }
+    .footer-top{ grid-template-columns: 1fr; gap: 38px; }
+    .legal-grid{ grid-template-columns: 1fr; }
+    section{ padding: 76px 0; }
+    .cta-strip-inner{ flex-direction: column; align-items:flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand"><span class="mark"></span>Hashdex</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre">A Gestora</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#governanca">Governança</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <a href="#contato" class="nav-cta">Fale Conosco</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-graph" aria-hidden="true">
+      <svg viewBox="0 0 1180 620" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,460 C140,440 180,520 320,470 C440,430 480,330 600,340 C720,350 760,250 880,230 C1000,210 1040,260 1180,180"
+              fill="none" stroke="rgba(184,153,90,0.35)" stroke-width="1.5"/>
+        <path d="M0,520 C160,500 220,560 360,530 C480,505 520,440 640,450 C760,460 800,400 920,380 C1040,360 1080,400 1180,340"
+              fill="none" stroke="rgba(247,245,240,0.08)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <span class="eyebrow">Administração de Fundos &middot; Rio de Janeiro</span>
+      <h1>Gestão de recursos com <em>disciplina</em>, transparência e governança.</h1>
+      <p class="lede">A Hashdex Gestora de Recursos LTDA. atua na administração de fundos por contrato ou comissão, com sede no Leblon, Rio de Janeiro, atendendo investidores que exigem rigor técnico e responsabilidade fiduciária.</p>
+      <div class="hero-actions">
+        <a href="#servicos" class="btn-primary">Conhecer os serviços</a>
+        <a href="#contato" class="btn-ghost">Falar com a equipe</a>
+      </div>
+      <div class="hero-meta">
+        <div>
+          <div class="num">Leblon</div>
+          <div class="lbl">Sede &middot; Rio de Janeiro / RJ</div>
+        </div>
+        <div>
+          <div class="num">CNPJ</div>
+          <div class="lbl">30.056.796/0001-65</div>
+        </div>
+        <div>
+          <div class="num">100%</div>
+          <div class="lbl">Foco em administração de fundos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="about" id="sobre">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <div class="section-head" style="margin-bottom:36px;">
+            <span class="section-eyebrow">A Gestora</span>
+            <h2>Estrutura enxuta, atuação especializada.</h2>
+          </div>
+          <div class="about-text">
+            <p>A <strong>Hashdex Gestora de Recursos LTDA.</strong> desenvolve atividades de administração de fundos por contrato ou comissão, atuando como elo entre investidores e veículos de investimento com base em processos claros de governança, controle e prestação de contas.</p>
+            <p>Sediada na <strong>Avenida Ataulfo de Paiva, no Leblon</strong>, zona sul do Rio de Janeiro, a gestora reúne profissionais dedicados à condução técnica de fundos, com foco em conformidade regulatória e relacionamento direto com cada cliente.</p>
+            <p>Nosso compromisso é com a clareza: cada estrutura administrada segue critérios objetivos de elegibilidade, custódia e reporte, permitindo que o investidor acompanhe com precisão a evolução do seu patrimônio.</p>
+          </div>
+        </div>
+        <div class="credential-card">
+          <h3>Identificação da Empresa</h3>
+          <div class="credential-row">
+            <span class="k">Razão Social</span>
+            <span class="v">Hashdex Gestora de Recursos LTDA.</span>
+          </div>
+          <div class="credential-row">
+            <span class="k">CNPJ</span>
+            <span class="v">30.056.796/0001-65</span>
+          </div>
+          <div class="credential-row">
+            <span class="k">Atividade</span>
+            <span class="v">Administração de fundos por contrato ou comissão</span>
+          </div>
+          <div class="credential-row">
+            <span class="k">Município</span>
+            <span class="v">Rio de Janeiro / RJ</span>
+          </div>
+          <div class="credential-row">
+            <span class="k">Bairro</span>
+            <span class="v">Leblon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="services" id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Serviços</span>
+        <h2>Administração de fundos, do início ao reporte.</h2>
+        <p>Atuação centrada na atividade-fim da gestora: administração de fundos por contrato ou comissão, com suporte técnico em todas as etapas do ciclo de vida do fundo.</p>
+      </div>
+      <div class="service-grid">
+        <div class="service-card">
+          <span class="si">Adm — 01</span>
+          <h3>Administração de Fundos</h3>
+          <p>Condução da estrutura administrativa de fundos de investimento, incluindo controle de cotistas, organização documental e cumprimento das obrigações do veículo.</p>
+        </div>
+        <div class="service-card">
+          <span class="si">Adm — 02</span>
+          <h3>Atuação por Contrato</h3>
+          <p>Prestação de serviços de administração mediante contrato firmado com o fundo ou seus cotistas, com escopo e responsabilidades formalmente definidos.</p>
+        </div>
+        <div class="service-card">
+          <span class="si">Adm — 03</span>
+          <h3>Atuação por Comissão</h3>
+          <p>Modelo de remuneração vinculado à atividade de administração exercida, alinhando o trabalho da gestora aos resultados e à continuidade do fundo administrado.</p>
+        </div>
+        <div class="service-card">
+          <span class="si">Adm — 04</span>
+          <h3>Controles e Conformidade</h3>
+          <p>Rotinas de controle interno voltadas ao cumprimento de obrigações regulatórias aplicáveis à administração de fundos no mercado brasileiro.</p>
+        </div>
+        <div class="service-card">
+          <span class="si">Adm — 05</span>
+          <h3>Relacionamento com Cotistas</h3>
+          <p>Canal direto de comunicação com investidores e cotistas, garantindo respostas claras sobre a estrutura e a situação dos fundos administrados.</p>
+        </div>
+        <div class="service-card">
+          <span class="si">Adm — 06</span>
+          <h3>Suporte Documental</h3>
+          <p>Organização e manutenção da documentação societária e contratual relativa aos fundos sob administração da gestora.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOVERNANÇA -->
+  <section class="governance" id="governanca">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Como Trabalhamos</span>
+        <h2>Princípios que orientam a administração de cada fundo.</h2>
+        <p>Quatro pilares sustentam a forma como a Hashdex conduz sua atividade de administração de fundos.</p>
+      </div>
+      <div class="gov-grid">
+        <div class="gov-item">
+          <span class="gi-num">I</span>
+          <h4>Transparência</h4>
+          <p>Informações claras sobre a estrutura, os contratos e as obrigações de cada fundo administrado.</p>
+        </div>
+        <div class="gov-item">
+          <span class="gi-num">II</span>
+          <h4>Conformidade</h4>
+          <p>Rotinas alinhadas às exigências regulatórias do mercado de capitais brasileiro.</p>
+        </div>
+        <div class="gov-item">
+          <span class="gi-num">III</span>
+          <h4>Proximidade</h4>
+          <p>Canal direto e acessível entre a gestora, os fundos e os respectivos cotistas.</p>
+        </div>
+        <div class="gov-item">
+          <span class="gi-num">IV</span>
+          <h4>Responsabilidade</h4>
+          <p>Compromisso fiduciário com a correta administração dos recursos sob gestão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Contato</span>
+        <h2>Fale diretamente com a Hashdex.</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="ci-label">E-mail</span>
+            <span class="ci-value"><a href="mailto:bruno.sousa@hashdex.com">bruno.sousa@hashdex.com</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="ci-label">Telefone</span>
+            <span class="ci-value"><a href="tel:+552179393375">(21) 7939-3375</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="ci-label">Endereço</span>
+            <span class="ci-value">Av. Ataulfo de Paiva, 1120, Loja A — Leblon, Rio de Janeiro/RJ — CEP 22.440-035</span>
+          </div>
+          <div class="contact-item">
+            <span class="ci-label">CNPJ</span>
+            <span class="ci-value">30.056.796/0001-65</span>
+          </div>
+        </div>
+        <div class="map-frame">
+          <div class="map-pin">
+            <span class="pin-dot"></span>
+            <div class="pin-place">Leblon, Rio de Janeiro</div>
+            <div class="pin-addr">Av. Ataulfo de Paiva, 1120, Loja A — CEP 22.440-035</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div class="cta-strip">
+    <div class="wrap cta-strip-inner">
+      <h3>Pronto para conversar sobre a administração do seu fundo?</h3>
+      <a href="mailto:bruno.sousa@hashdex.com" class="btn-primary">Enviar e-mail</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand"><span class="mark"></span>Hashdex</a>
+        <p>Hashdex Gestora de Recursos LTDA. atua na administração de fundos por contrato ou comissão, com sede no Leblon, Rio de Janeiro.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navegação</h5>
+        <ul>
+          <li><a href="#sobre">A Gestora</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#governanca">Governança</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contato Direto</h5>
+        <ul>
+          <li><a href="mailto:bruno.sousa@hashdex.com">bruno.sousa@hashdex.com</a></li>
+          <li><a href="tel:+552179393375">(21) 7939-3375</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Sede</h5>
+        <ul>
+          <li><a href="#contato">Leblon, Rio de Janeiro/RJ</a></li>
+          <li><a href="#contato">CEP 22.440-035</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legal-block">
+      <h5>Dados Cadastrais Completos</h5>
+      <div class="legal-grid">
+        <div class="lg-item full">
+          <div class="lg-k">Razão Social</div>
+          <div class="lg-v">HASHDEX GESTORA DE RECURSOS LTDA.</div>
+        </div>
+        <div class="lg-item">
+          <div class="lg-k">CNPJ</div>
+          <div class="lg-v">30.056.796/0001-65</div>
+        </div>
+        <div class="lg-item">
+          <div class="lg-k">Atividade</div>
+          <div class="lg-v">Administração de fundos por contrato ou comissão</div>
+        </div>
+        <div class="lg-item">
+          <div class="lg-k">Telefone</div>
+          <div class="lg-v">(21) 7939-3375</div>
+        </div>
+        <div class="lg-item">
+          <div class="lg-k">E-mail</div>
+          <div class="lg-v">bruno.sousa@hashdex.com</div>
+        </div>
+        <div class="lg-item full">
+          <div class="lg-k">Endereço Completo</div>
+          <div class="lg-v">Av. Ataulfo de Paiva, Número 1120, Complemento Loja A, CEP 22.440-035, Bairro Leblon, Município Rio de Janeiro, UF RJ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Hashdex Gestora de Recursos LTDA. Todos os direitos reservados.</span>
+      <span class="fb-cnpj">CNPJ 30.056.796/0001-65</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
